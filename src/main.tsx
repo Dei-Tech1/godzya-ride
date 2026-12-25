@@ -353,26 +353,46 @@ function App() {
                   </button>
                 ))}
 
-                {route && (
+                                {route && (
                   <>
+                    <FareOptions
+                      recommendedFare={fare}
+                      mode={fareMode}
+                      offer={offer}
+                      onModeChange={setFareMode}
+                      onOfferChange={setOffer}
+                    />
+
                     <div className="fare-summary">
                       <div>
                         <small>
                           {vehicles[selected].name}
                         </small>
-                        <p>Estimated demo fare</p>
+                        <p>
+                          {fareMode === "offer"
+                            ? "Your proposed fare"
+                            : "Recommended fare"}
+                        </p>
                       </div>
-                      <strong>R{fare.toFixed(2)}</strong>
+
+                      <strong>
+                        R{finalFare.toFixed(2)}
+                      </strong>
                     </div>
 
                     <button
                       className="primary"
                       disabled={
-                        busy || !pickup || !destination
+                        busy ||
+                        !pickup ||
+                        !destination ||
+                        !validFare
                       }
                       onClick={() => setRequested(true)}
                     >
-                      Confirm demo ride
+                      {fareMode === "offer"
+                        ? "Submit demo offer"
+                        : "Confirm demo ride"}
                     </button>
                   </>
                 )}
