@@ -1,19 +1,45 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   MapContainer,
   TileLayer,
   CircleMarker,
+  Polyline,
   Popup,
   useMap
 } from "react-leaflet";
 import { LocateFixed } from "lucide-react";
+import type { Coordinates } from "../services/location";
 import "leaflet/dist/leaflet.css";
 
 type Position = [number, number];
 
+type RideMapProps = {
+  pickup?: Coordinates | null;
+  destination?: Coordinates | null;
+  route?: Position[];
+  onLocationFound?: (location: Coordinates) => void;
+};
+
 const CAPE_TOWN: Position = [-33.9249, 18.4241];
 
-function LocationControl() {
+function RouteView({ route }: { route: Position[] }) {
+  const map = useMap();
+
+  useEffect(() => {
+    if (route.length > 1) {
+      map.fitBounds(route, {
+        padding: [40, 40],
+        maxZoom: 16
+      });
+    }
+  }, [map, route]);
+
+  return null;
+}
+
+function LocationControl({
+  onLocationFound
+}: Pick<RideMapProps, "onLocationFound">) {
   const map = useMap();
   const [position, setPosition] =
     useState<Position | null>(null);
@@ -22,7 +48,7 @@ function LocationControl() {
 
   function locateUser() {
     if (!navigator.geolocation) {
-      setMessage("GPS is unavailable on this device.");
+      setMessage("GPS is unavailable.");
       return;
     }
 
@@ -31,18 +57,24 @@ function LocationControl() {
 
     navigator.geolocation.getCurrentPosition(
       result => {
-        const location: Position = [
-          result.coords.latitude,
-          result.coords.longitude
+        const location = {
+          lat: result.coords.latitude,
+          lng: result.coords.longitude
+        };
+
+        const point: Position = [
+          location.lat,
+          location.lng
         ];
 
-        setPosition(location);
-        map.flyTo(location, 16);
+        setPosition(point);
+        map.flyTo(point, 16);
+        onLocationFound?.(location);
         setLoading(false);
       },
       () => {
         setMessage(
-          "Unable to locate you. Check location permissions."
+          "Please enable location permissions."
         );
         setLoading(false);
       },
@@ -59,7 +91,7 @@ function LocationControl() {
       {position && (
         <CircleMarker
           center={position}
-          radius={9}
+          radius={8}
           pathOptions={{
             color: "#ffffff",
             weight: 3,
@@ -74,10 +106,10 @@ function LocationControl() {
       <div className="map-location-control">
         <button
           type="button"
+          className="location-button"
+          aria-label="Find my location"
           onClick={locateUser}
           disabled={loading}
-          aria-label="Find my current location"
-          className="location-button"
         >
           <LocateFixed size={24} />
         </button>
@@ -89,18 +121,22 @@ function LocationControl() {
   );
 }
 
-export default function RideMap() {
+export default function RideMap({
+  pickup,
+  destination,
+  route = [],
+  onLocationFound
+}: RideMapProps) {
   return (
     <div className="ride-map">
       <MapContainer
         center={CAPE_TOWN}
         zoom={13}
-        zoomControl={true}
+        zoomControl={false}
         scrollWheelZoom={true}
         style={{
           width: "100%",
-          height: "100%",
-          minHeight: "380px"
+          height: "100%"
         }}
       >
         <TileLayer
@@ -109,7 +145,66 @@ export default function RideMap() {
           maxZoom={19}
         />
 
-        <LocationControl />
+        {pickup && (
+          <CircleMarker
+            center={[pickup.lat, pickup.lng]}
+            radius={7}
+            pathOptions={{
+              color: "#ffffff",
+              weight: 3,
+              fillColor: "#0891b2",
+              fillOpacity: 1
+            }}
+          >
+            <Popup>Pickup location</Popup>
+          </CircleMarker>
+        )}
+
+        {destination && (
+          <CircleMarker
+            center={[
+              destination.lat,
+              destination.lng
+            ]}
+            radius={8}
+            pathOptions={{
+              color: "#ffffff",
+              weight: 3,
+              fillColor: "#102337",
+              fillOpacity: 1
+            }}
+          >
+            <Popup>Destination</Popup>
+          </CircleMarker>
+        )}
+
+        {route.length > 1 && (
+          <>
+            <Polyline
+              positions={route}
+              pathOptions={{
+                color: "#102337",
+                weight: 8,
+                opacity: 0.9
+              }}
+            />
+
+            <Polyline
+              positions={route}
+              pathOptions={{
+                color: "#0891b2",
+                weight: 5,
+                opacity: 1
+              }}
+            />
+
+            <RouteView route={route} />
+          </>
+        )}
+
+        <LocationControl
+          onLocationFound={onLocationFound}
+        />
       </MapContainer>
     </div>
   );
