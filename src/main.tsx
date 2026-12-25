@@ -394,13 +394,24 @@ function App() {
             {requested && (
               <div className="confirmation">
                 <ShieldCheck size={42} />
-                <h2>Demo ride confirmed</h2>
+                                <h2>
+                  {fareMode === "offer"
+                    ? "Demo offer submitted"
+                    : "Demo ride confirmed"}
+                </h2>
                 <p>{pickup?.address}</p>
                 <p>{destination?.address}</p>
                 <p>{vehicles[selected].name}</p>
-                <h2>R{fare.toFixed(2)}</h2>
+                <p>
+                  {fareMode === "offer"
+                    ? "GODZYA Offer"
+                    : "GODZYA Instant"}
+                </p>
+                <h2>R{finalFare.toFixed(2)}</h2>
                 <small>
-                  Simulation only. No driver dispatched.
+                  {fareMode === "offer"
+                    ? "Simulation only. No real driver received your offer."
+                    : "Simulation only. No driver dispatched."}
                 </small>
 
                 <button
