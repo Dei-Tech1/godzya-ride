@@ -74,7 +74,26 @@ function App() {
         vehicles[selected].rate
       )
     : 0;
+  const [fareMode, setFareMode] =
+    useState<FareMode>("instant");
 
+  const [offer, setOffer] = useState("");
+
+  const offerAmount = Number(offer);
+
+  const validOffer =
+    Number.isFinite(offerAmount) &&
+    offerAmount >= 20;
+
+  const validFare =
+    fareMode === "instant" || validOffer;
+
+  const finalFare =
+    fareMode === "instant"
+      ? fare
+      : validOffer
+        ? Math.round(offerAmount * 100) / 100
+        : 0;
   async function handleLocation(
     location: Coordinates
   ) {
