@@ -518,3 +518,141 @@ h1 {
 .bottom-nav {
   box-shadow: 0 -4px 20px #10233708;
 }
+/* GODZYA Hybrid Pricing System */
+
+.fare-options {
+  margin: 24px 0;
+}
+
+.fare-options h2 {
+  font-size: 19px;
+  color: #102337;
+  margin-bottom: 14px;
+}
+
+.fare-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 18px 15px;
+  margin-bottom: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #102337;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.fare-option.active {
+  border: 2px solid #0891b2;
+  background: #ecfeff;
+}
+
+.fare-option strong {
+  font-size: 15px;
+}
+
+.fare-option small {
+  display: block;
+  margin-top: 5px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.fare-option > span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0891b2;
+}
+
+.offer-panel {
+  padding: 20px 16px;
+  margin-top: 14px;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  text-align: center;
+}
+
+.offer-panel label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.offer-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.offer-controls > button {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background: white;
+  color: #0891b2;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.offer-amount {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  color: #0891b2;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.offer-amount input {
+  width: 100%;
+  min-width: 0;
+  max-width: 150px;
+  border: 0;
+  background: transparent;
+  color: #0891b2;
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  appearance: textfield;
+}
+
+.offer-amount input::-webkit-inner-spin-button,
+.offer-amount input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.offer-panel small {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.offer-panel p {
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+
+.offer-panel p[role="alert"] {
+  color: #dc2626;
+}
+
+.primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
