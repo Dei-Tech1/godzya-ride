@@ -464,3 +464,57 @@ h1 {
     font-size: 27px;
   }
 }
+/* V2.0 Map and booking refinements */
+
+.ride-map {
+  height: 44dvh;
+  min-height: 300px;
+}
+
+.booking-sheet {
+  margin-top: 0;
+  border-radius: 0;
+}
+
+.leaflet-control-attribution {
+  font-size: 10px !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+}
+
+.pickup-info {
+  align-items: flex-start;
+  margin-bottom: 16px;
+  padding: 14px 4px;
+}
+
+.pickup-info p {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.vehicle-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.vehicle-card > strong {
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.booking-sheet > p[role="status"] {
+  padding: 12px;
+  background: #f1f5f9;
+  border-radius: 10px;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.leaflet-container {
+  font-family: Inter, Arial, sans-serif;
+}
+
+.bottom-nav {
+  box-shadow: 0 -4px 20px #10233708;
+}
