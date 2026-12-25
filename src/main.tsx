@@ -1,184 +1,322 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  Car, MapPin, Navigation, ShieldCheck,
-  LayoutDashboard, User, Wallet
+  Menu, Search, MapPin, Home, Clock,
+  Wallet, User, Car, ChevronRight, X,
+  ShieldCheck, Navigation
 } from "lucide-react";
+import RideMap from "./components/RideMap";
 import "./style.css";
 
-type Role = "Passenger" | "Driver" | "Admin";
-type Status = "Idle" | "Requested" | "Accepted" | "Completed";
+const vehicles = [
+  {
+    name: "GODZYA Go",
+    description: "Affordable everyday rides",
+    seats: 4,
+    rate: 9
+  },
+  {
+    name: "GODZYA Comfort",
+    description: "More space and comfort",
+    seats: 4,
+    rate: 12
+  },
+  {
+    name: "GODZYA Premium",
+    description: "Executive travel experience",
+    seats: 4,
+    rate: 17
+  },
+  {
+    name: "GODZYA XL",
+    description: "Extra space for groups",
+    seats: 6,
+    rate: 19
+  }
+];
 
 function App() {
-  const [role, setRole] = useState<Role>("Passenger");
-  const [pickup, setPickup] = useState("");
   const [destination, setDestination] = useState("");
+  const [pickup, setPickup] = useState("");
+  const [selected, setSelected] = useState(0);
+  const [menu, setMenu] = useState(false);
+  const [tab, setTab] = useState("Home");
+  const [booking, setBooking] = useState(false);
+  const [requested, setRequested] = useState(false);
   const [distance, setDistance] = useState(5);
-  const [status, setStatus] = useState<Status>("Idle");
-  const [online, setOnline] = useState(false);
 
-  const fare = Math.round(20 + distance * 9);
-  const active = status === "Requested" || status === "Accepted";
+  const fare = 20 + distance * vehicles[selected].rate;
 
   return (
-    <main className="app">
-      <header className="header">
+    <main className="ride-app">
+      <header className="topbar">
+        <button
+          className="icon-button"
+          aria-label="Open menu"
+          onClick={() => setMenu(true)}
+        >
+          <Menu size={25} />
+        </button>
+
         <div className="brand">
-          <Car size={32} />
-          <span>GODZYA <strong>RIDE</strong></span>
+          GODZYA <strong>RIDE</strong>
         </div>
-        <span className="demo">DEMO V1.0</span>
+
+        <button
+          className="icon-button"
+          aria-label="Account"
+          onClick={() => setTab("Account")}
+        >
+          <User size={23} />
+        </button>
       </header>
 
-      <section className="hero">
-        <span className="eyebrow">CAPE TOWN • SOUTH AFRICA</span>
-        <h1>Your Journey.<br /><strong>Your Choice.</strong></h1>
-        <p>Discover a smarter way to move.</p>
-      </section>
+      {tab === "Home" && (
+        <>
+          <RideMap />
 
-      <nav className="navigation">
-        {(["Passenger", "Driver", "Admin"] as Role[]).map(item => (
+          <section className="booking-sheet">
+            <div className="sheet-handle" />
+
+            <div className="section-heading">
+              <h1>Where to?</h1>
+              <span className="city">Cape Town</span>
+            </div>
+
+            {!booking && !requested && (
+              <>
+                <form
+                  className="destination-search"
+                  onSubmit={e => {
+                    e.preventDefault();
+                    setBooking(true);
+                  }}
+                >
+                  <Search size={23} />
+                  <input
+                    required
+                    aria-label="Destination"
+                    placeholder="Enter your destination"
+                    value={destination}
+                    onChange={e =>
+                      setDestination(e.target.value)
+                    }
+                  />
+                  <button
+                    type="submit"
+                    aria-label="Continue booking"
+                  >
+                    <ChevronRight />
+                  </button>
+                </form>
+
+                <div className="pickup-info">
+                  <MapPin size={22} />
+                  <div>
+                    <strong>Pickup location</strong>
+                    <p>Use the GPS button on the map</p>
+                  </div>
+                </div>
+
+                <h2 className="section-title">
+                  Choose your ride
+                </h2>
+
+                {vehicles.map((vehicle, index) => (
+                  <button
+                    key={vehicle.name}
+                    className={
+                      selected === index
+                        ? "vehicle-card selected"
+                        : "vehicle-card"
+                    }
+                    onClick={() => setSelected(index)}
+                  >
+                    <div className="vehicle-icon">
+                      <Car size={36} />
+                    </div>
+                    <div className="vehicle-info">
+                      <strong>{vehicle.name}</strong>
+                      <small>{vehicle.description}</small>
+                      <small>{vehicle.seats} seats</small>
+                    </div>
+                    <ChevronRight size={20} />
+                  </button>
+                ))}
+              </>
+            )}
+
+            {booking && !requested && (
+              <form
+                className="booking-form"
+                onSubmit={e => {
+                  e.preventDefault();
+                  setRequested(true);
+                }}
+              >
+                <label>Pickup address</label>
+                <input
+                  required
+                  value={pickup}
+                  onChange={e => setPickup(e.target.value)}
+                  placeholder="Confirm pickup address"
+                />
+
+                <label>Destination</label>
+                <input
+                  required
+                  value={destination}
+                  onChange={e =>
+                    setDestination(e.target.value)
+                  }
+                />
+
+                <label>Simulated distance (km)</label>
+                <input
+                  type="number"
+                  min="1"
+                  max="200"
+                  required
+                  value={distance}
+                  onChange={e =>
+                    setDistance(Number(e.target.value))
+                  }
+                />
+
+                <div className="fare-summary">
+                  <div>
+                    <small>{vehicles[selected].name}</small>
+                    <p>Estimated demo fare</p>
+                  </div>
+                  <strong>R{fare.toFixed(2)}</strong>
+                </div>
+
+                <button className="primary">
+                  Confirm demo ride
+                </button>
+
+                <button
+                  type="button"
+                  className="secondary"
+                  onClick={() => setBooking(false)}
+                >
+                  Back
+                </button>
+              </form>
+            )}
+
+            {requested && (
+              <div className="confirmation">
+                <ShieldCheck size={42} />
+                <h2>Demo ride requested</h2>
+                <p>{pickup} → {destination}</p>
+                <p>{vehicles[selected].name}</p>
+                <p>R{fare.toFixed(2)}</p>
+                <small>
+                  Simulation only. No driver has been dispatched.
+                </small>
+                <button
+                  className="primary"
+                  onClick={() => {
+                    setRequested(false);
+                    setBooking(false);
+                    setDestination("");
+                  }}
+                >
+                  Start another ride
+                </button>
+              </div>
+            )}
+          </section>
+        </>
+      )}
+
+      {tab !== "Home" && (
+        <section className="account-panel">
+          <h1>{tab}</h1>
+          {tab === "Activity" && (
+            <p>
+              {requested
+                ? `Demo ride: ${pickup} to ${destination}`
+                : "No demo rides yet."}
+            </p>
+          )}
+          {tab === "Wallet" && (
+            <>
+              <h2>R0.00</h2>
+              <p>Payment integration coming later.</p>
+            </>
+          )}
+          {tab === "Account" && (
+            <p>
+              Secure account registration will be
+              available after authentication is connected.
+            </p>
+          )}
           <button
-            key={item}
-            className={role === item ? "active" : ""}
-            onClick={() => setRole(item)}
+            className="primary"
+            onClick={() => setTab("Home")}
           >
-            {item === "Passenger" ? <User /> :
-             item === "Driver" ? <Car /> :
-             <LayoutDashboard />}
-            {item}
+            Return home
+          </button>
+        </section>
+      )}
+
+      <nav className="bottom-nav">
+        {[
+          { name: "Home", Icon: Home },
+          { name: "Activity", Icon: Clock },
+          { name: "Wallet", Icon: Wallet },
+          { name: "Account", Icon: User }
+        ].map(({ name, Icon }) => (
+          <button
+            key={name}
+            className={tab === name ? "active" : ""}
+            onClick={() => setTab(name)}
+          >
+            <Icon size={23} />
+            <span>{name}</span>
           </button>
         ))}
       </nav>
 
-      {role === "Passenger" && (
-        <section className="panel">
-          <h2>Book your ride</h2>
-          <form onSubmit={e => {
-            e.preventDefault();
-            if (!active) setStatus("Requested");
-          }}>
-            <label><MapPin size={18} /> Pickup location</label>
-            <input
-              required
-              disabled={active}
-              placeholder="Enter pickup location"
-              value={pickup}
-              onChange={e => setPickup(e.target.value)}
-            />
-
-            <label><Navigation size={18} /> Destination</label>
-            <input
-              required
-              disabled={active}
-              placeholder="Where are you going?"
-              value={destination}
-              onChange={e => setDestination(e.target.value)}
-            />
-
-            <label>Simulated distance (km)</label>
-            <input
-              required
-              disabled={active}
-              type="number"
-              min="1"
-              max="200"
-              value={distance}
-              onChange={e => setDistance(Number(e.target.value))}
-            />
-
-            <div className="fare">
-              <Wallet />
-              <div>
-                <small>Estimated demo fare</small>
-                <h2>R{fare}</h2>
-              </div>
-            </div>
-
-            <button className="primary" disabled={active}>
-              Request ride
+      {menu && (
+        <div className="menu-overlay"
+          onClick={() => setMenu(false)}>
+          <aside className="side-menu"
+            onClick={e => e.stopPropagation()}>
+            <button
+              className="icon-button"
+              aria-label="Close menu"
+              onClick={() => setMenu(false)}
+            >
+              <X />
             </button>
-          </form>
-          <p>Ride status: {status}</p>
-        </section>
+            <h2>GODZYA RIDE</h2>
+            <p>Your Journey. Your Choice.</p>
+
+            {["Home", "Activity", "Wallet", "Account"]
+              .map(item => (
+                <button
+                  key={item}
+                  onClick={() => {
+                    setTab(item);
+                    setMenu(false);
+                  }}
+                >
+                  <Navigation size={18} />
+                  {item}
+                </button>
+              ))}
+
+            <small>GODZYA GROUP • Demo V2.0</small>
+          </aside>
+        </div>
       )}
-
-      {role === "Driver" && (
-        <section className="panel">
-          <h2>Driver dashboard</h2>
-          <p>Status: {online ? "Online" : "Offline"}</p>
-          <button
-            className="primary"
-            disabled={status === "Accepted"}
-            onClick={() => setOnline(!online)}
-          >
-            {online ? "Go offline" : "Go online"}
-          </button>
-
-          {online && status === "Requested" && (
-            <div className="trip">
-              <h3>New ride request</h3>
-              <p>Pickup: {pickup}</p>
-              <p>Destination: {destination}</p>
-              <h2>R{fare}</h2>
-              <button className="primary"
-                onClick={() => setStatus("Accepted")}>
-                Accept ride
-              </button>
-            </div>
-          )}
-
-          {status === "Accepted" && (
-            <div className="trip">
-              <h3>Trip in progress</h3>
-              <p>{pickup} → {destination}</p>
-              <button className="primary"
-                onClick={() => setStatus("Completed")}>
-                Complete trip
-              </button>
-            </div>
-          )}
-
-          {status === "Completed" && (
-            <p>Trip successfully completed.</p>
-          )}
-        </section>
-      )}
-
-      {role === "Admin" && (
-        <section className="panel">
-          <h2>Operations dashboard</h2>
-          <div className="stats">
-            <div>
-              <small>Active rides</small>
-              <h2>{active ? 1 : 0}</h2>
-            </div>
-            <div>
-              <small>Online drivers</small>
-              <h2>{online ? 1 : 0}</h2>
-            </div>
-            <div>
-              <small>Completed rides</small>
-              <h2>{status === "Completed" ? 1 : 0}</h2>
-            </div>
-            <div>
-              <small>Latest completed fare</small>
-              <h2>R{status === "Completed" ? fare : 0}</h2>
-            </div>
-          </div>
-        </section>
-      )}
-
-      <div className="safety">
-        <ShieldCheck size={22} />
-        <p>Prototype only. No real bookings or payments.</p>
-      </div>
-
-      <footer>
-        GODZYA GROUP — We Build. You Grow.
-      </footer>
     </main>
   );
 }
 
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(
+  document.getElementById("root")!
+).render(<App />);
