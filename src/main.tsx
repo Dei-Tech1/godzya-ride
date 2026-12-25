@@ -2,10 +2,25 @@ import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Menu, Search, MapPin, Home, Clock,
-  Wallet, User, Car, ChevronRight, X,
-  ShieldCheck, Navigation
+  Wallet, User, Car, ChevronRight,
+  X, ShieldCheck, Navigation, LocateFixed
 } from "lucide-react";
+
 import RideMap from "./components/RideMap";
+
+import {
+  getPickupAddress,
+  searchDestination,
+  calculateRoute,
+  calculateFare
+} from "./services/location";
+
+import type {
+  Coordinates,
+  Place,
+  RouteResult
+} from "./services/location";
+
 import "./style.css";
 
 const vehicles = [
@@ -23,7 +38,7 @@ const vehicles = [
   },
   {
     name: "GODZYA Premium",
-    description: "Executive travel experience",
+    description: "Executive travel",
     seats: 4,
     rate: 17
   },
@@ -36,16 +51,143 @@ const vehicles = [
 ];
 
 function App() {
-  const [destination, setDestination] = useState("");
-  const [pickup, setPickup] = useState("");
-  const [selected, setSelected] = useState(0);
-  const [menu, setMenu] = useState(false);
-  const [tab, setTab] = useState("Home");
-  const [booking, setBooking] = useState(false);
-  const [requested, setRequested] = useState(false);
-  const [distance, setDistance] = useState(5);
+  const [query, setQuery] = useState("");
+  const [pickup, setPickup] =
+    useState<Place | null>(null);
+  const [destination, setDestination] =
+    useState<Place | null>(null);
+  const [results, setResults] =
+    useState<Place[]>([]);
+  const [route, setRoute] =
+    useState<RouteResult | null>(null);
 
-  const fare = 20 + distance * vehicles[selected].rate;
+  const [selected, setSelected] = useState(0);
+  const [tab, setTab] = useState("Home");
+  const [menu, setMenu] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [requested, setRequested] = useState(false);
+  const [message, setMessage] = useState("");
+
+  const fare = route
+    ? calculateFare(
+        route.distanceKm,
+        vehicles[selected].rate
+      )
+    : 0;
+
+  async function handleLocation(
+    location: Coordinates
+  ) {
+    if (busy || requested) return;
+
+    setBusy(true);
+    setMessage("");
+    setRoute(null);
+    setPickup({
+      ...location,
+      address: "Current GPS location"
+    });
+
+    try {
+      const place = await getPickupAddress(
+        location.lat,
+        location.lng
+      );
+
+      setPickup(place);
+
+      if (destination) {
+        const journey = await calculateRoute(
+          place,
+          destination
+        );
+        setRoute(journey);
+      }
+    } catch {
+      setMessage(
+        "Address or route unavailable. Please try again."
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function findDestination() {
+    if (busy || requested) return;
+
+    if (query.trim().length < 3) {
+      setMessage(
+        "Enter at least three characters."
+      );
+      return;
+    }
+
+    setBusy(true);
+    setMessage("");
+    setResults([]);
+    setDestination(null);
+    setRoute(null);
+
+    try {
+      const places = await searchDestination(query);
+      setResults(places);
+
+      if (!places.length) {
+        setMessage(
+          "No destination found. Try another address."
+        );
+      }
+    } catch {
+      setMessage(
+        "Search unavailable. Please try again."
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function selectDestination(place: Place) {
+    if (busy || requested) return;
+
+    setDestination(place);
+    setQuery(place.address);
+    setResults([]);
+    setRoute(null);
+    setMessage("");
+
+    if (!pickup) {
+      setMessage(
+        "Tap the GPS button to set your pickup."
+      );
+      return;
+    }
+
+    setBusy(true);
+
+    try {
+      const journey = await calculateRoute(
+        pickup,
+        place
+      );
+
+      setRoute(journey);
+    } catch {
+      setMessage(
+        "Unable to calculate a driving route."
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function resetRide() {
+    setRequested(false);
+    setDestination(null);
+    setRoute(null);
+    setQuery("");
+    setResults([]);
+    setMessage("");
+  }
 
   return (
     <main className="ride-app">
@@ -73,7 +215,12 @@ function App() {
 
       {tab === "Home" && (
         <>
-          <RideMap />
+          <RideMap
+            pickup={pickup}
+            destination={destination}
+            route={route?.geometry}
+            onLocationFound={handleLocation}
+          />
 
           <section className="booking-sheet">
             <div className="sheet-handle" />
@@ -83,40 +230,91 @@ function App() {
               <span className="city">Cape Town</span>
             </div>
 
-            {!booking && !requested && (
+            {!requested && (
               <>
+                <div className="pickup-info">
+                  <LocateFixed size={22} />
+                  <div>
+                    <strong>Pickup location</strong>
+                    <p>
+                      {pickup?.address ||
+                        "Tap the GPS button on the map"}
+                    </p>
+                  </div>
+                </div>
+
                 <form
                   className="destination-search"
                   onSubmit={e => {
                     e.preventDefault();
-                    setBooking(true);
+                    void findDestination();
                   }}
                 >
                   <Search size={23} />
+
                   <input
-                    required
                     aria-label="Destination"
                     placeholder="Enter your destination"
-                    value={destination}
-                    onChange={e =>
-                      setDestination(e.target.value)
-                    }
+                    value={query}
+                    disabled={busy}
+                    onChange={e => {
+                      setQuery(e.target.value);
+                      setDestination(null);
+                      setRoute(null);
+                      setResults([]);
+                      setMessage("");
+                    }}
                   />
+
                   <button
                     type="submit"
-                    aria-label="Continue booking"
+                    disabled={busy}
+                    aria-label="Search destination"
                   >
                     <ChevronRight />
                   </button>
                 </form>
 
-                <div className="pickup-info">
-                  <MapPin size={22} />
-                  <div>
-                    <strong>Pickup location</strong>
-                    <p>Use the GPS button on the map</p>
+                {busy && (
+                  <p role="status">
+                    Processing your location...
+                  </p>
+                )}
+
+                {message && (
+                  <p role="status">{message}</p>
+                )}
+
+                {results.map(place => (
+                  <button
+                    key={`${place.lat}-${place.lng}`}
+                    className="vehicle-card"
+                    disabled={busy}
+                    onClick={() =>
+                      void selectDestination(place)
+                    }
+                  >
+                    <MapPin size={23} />
+                    <div className="vehicle-info">
+                      <strong>{place.address}</strong>
+                    </div>
+                    <ChevronRight size={18} />
+                  </button>
+                ))}
+
+                {route && (
+                  <div className="fare-summary">
+                    <div>
+                      <small>Estimated journey</small>
+                      <p>
+                        {route.distanceKm.toFixed(1)} km
+                      </p>
+                    </div>
+                    <strong>
+                      {route.durationMinutes} min
+                    </strong>
                   </div>
-                </div>
+                )}
 
                 <h2 className="section-title">
                   Choose your ride
@@ -135,93 +333,79 @@ function App() {
                     <div className="vehicle-icon">
                       <Car size={36} />
                     </div>
+
                     <div className="vehicle-info">
                       <strong>{vehicle.name}</strong>
                       <small>{vehicle.description}</small>
                       <small>{vehicle.seats} seats</small>
                     </div>
-                    <ChevronRight size={20} />
+
+                    {route ? (
+                      <strong>
+                        R{calculateFare(
+                          route.distanceKm,
+                          vehicle.rate
+                        ).toFixed(2)}
+                      </strong>
+                    ) : (
+                      <ChevronRight size={18} />
+                    )}
                   </button>
                 ))}
+
+                {route && (
+                  <>
+                    <div className="fare-summary">
+                      <div>
+                        <small>
+                          {vehicles[selected].name}
+                        </small>
+                        <p>Estimated demo fare</p>
+                      </div>
+                      <strong>R{fare.toFixed(2)}</strong>
+                    </div>
+
+                    <button
+                      className="primary"
+                      disabled={
+                        busy || !pickup || !destination
+                      }
+                      onClick={() => setRequested(true)}
+                    >
+                      Confirm demo ride
+                    </button>
+                  </>
+                )}
+
+                <p style={{
+                  fontSize: "11px",
+                  color: "#64748b",
+                  lineHeight: 1.5
+                }}>
+                  Development demo. Location searches
+                  and GPS coordinates are sent to
+                  OpenStreetMap Nominatim and OSRM
+                  to calculate your journey.
+                  No real ride or payment is processed.
+                </p>
               </>
-            )}
-
-            {booking && !requested && (
-              <form
-                className="booking-form"
-                onSubmit={e => {
-                  e.preventDefault();
-                  setRequested(true);
-                }}
-              >
-                <label>Pickup address</label>
-                <input
-                  required
-                  value={pickup}
-                  onChange={e => setPickup(e.target.value)}
-                  placeholder="Confirm pickup address"
-                />
-
-                <label>Destination</label>
-                <input
-                  required
-                  value={destination}
-                  onChange={e =>
-                    setDestination(e.target.value)
-                  }
-                />
-
-                <label>Simulated distance (km)</label>
-                <input
-                  type="number"
-                  min="1"
-                  max="200"
-                  required
-                  value={distance}
-                  onChange={e =>
-                    setDistance(Number(e.target.value))
-                  }
-                />
-
-                <div className="fare-summary">
-                  <div>
-                    <small>{vehicles[selected].name}</small>
-                    <p>Estimated demo fare</p>
-                  </div>
-                  <strong>R{fare.toFixed(2)}</strong>
-                </div>
-
-                <button className="primary">
-                  Confirm demo ride
-                </button>
-
-                <button
-                  type="button"
-                  className="secondary"
-                  onClick={() => setBooking(false)}
-                >
-                  Back
-                </button>
-              </form>
             )}
 
             {requested && (
               <div className="confirmation">
                 <ShieldCheck size={42} />
-                <h2>Demo ride requested</h2>
-                <p>{pickup} → {destination}</p>
+                <h2>Demo ride confirmed</h2>
+                <p>{pickup?.address}</p>
+                <p>{destination?.address}</p>
                 <p>{vehicles[selected].name}</p>
-                <p>R{fare.toFixed(2)}</p>
+                <h2>R{fare.toFixed(2)}</h2>
                 <small>
-                  Simulation only. No driver has been dispatched.
+                  Simulation only. No driver dispatched.
                 </small>
+
                 <button
                   className="primary"
-                  onClick={() => {
-                    setRequested(false);
-                    setBooking(false);
-                    setDestination("");
-                  }}
+                  onClick={resetRide}
                 >
                   Start another ride
                 </button>
@@ -234,25 +418,29 @@ function App() {
       {tab !== "Home" && (
         <section className="account-panel">
           <h1>{tab}</h1>
+
           {tab === "Activity" && (
             <p>
               {requested
-                ? `Demo ride: ${pickup} to ${destination}`
+                ? `Demo ride to ${destination?.address}`
                 : "No demo rides yet."}
             </p>
           )}
+
           {tab === "Wallet" && (
             <>
               <h2>R0.00</h2>
               <p>Payment integration coming later.</p>
             </>
           )}
+
           {tab === "Account" && (
             <p>
-              Secure account registration will be
-              available after authentication is connected.
+              Secure account registration
+              will be available soon.
             </p>
           )}
+
           <button
             className="primary"
             onClick={() => setTab("Home")}
@@ -281,10 +469,14 @@ function App() {
       </nav>
 
       {menu && (
-        <div className="menu-overlay"
-          onClick={() => setMenu(false)}>
-          <aside className="side-menu"
-            onClick={e => e.stopPropagation()}>
+        <div
+          className="menu-overlay"
+          onClick={() => setMenu(false)}
+        >
+          <aside
+            className="side-menu"
+            onClick={e => e.stopPropagation()}
+          >
             <button
               className="icon-button"
               aria-label="Close menu"
@@ -292,6 +484,7 @@ function App() {
             >
               <X />
             </button>
+
             <h2>GODZYA RIDE</h2>
             <p>Your Journey. Your Choice.</p>
 
