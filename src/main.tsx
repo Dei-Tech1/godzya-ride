@@ -200,14 +200,16 @@ function App() {
     }
   }
 
-  function resetRide() {
+    function resetRide() {
     setRequested(false);
+    setFareMode("instant");
+    setOffer("");
     setDestination(null);
     setRoute(null);
     setQuery("");
     setResults([]);
     setMessage("");
-  }
+    }
 
   return (
     <main className="ride-app">
