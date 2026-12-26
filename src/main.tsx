@@ -201,6 +201,12 @@ function App() {
   }
 
     function resetRide() {
+      setPickupNotes({
+  complex: "",
+  block: "",
+  unit: "",
+  instructions: ""
+});
     setRequested(false);
     setFareMode("instant");
     setOffer("");
