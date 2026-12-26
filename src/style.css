@@ -779,3 +779,98 @@ h1 {
 .ride-map .leaflet-tile-pane {
   filter: saturate(0.75) brightness(0.95);
 }
+/* GODZYA Advanced Pickup System */
+
+.pickup-details {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 18px;
+}
+
+.pickup-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #b9c8d4;
+  border-radius: 12px;
+  background: #c1e0e8;
+  color: #34495e;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pickup-toggle svg {
+  color: #0891b2;
+  flex-shrink: 0;
+}
+
+.pickup-fields {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  background: #c4d1dc;
+  border: 1px solid #b9c8d4;
+  border-radius: 14px;
+}
+
+.pickup-fields label {
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #34495e;
+  min-width: 0;
+}
+
+.pickup-fields input,
+.pickup-fields textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #b9c8d4;
+  border-radius: 10px;
+  background: #e8eef2;
+  color: #263d50;
+  font: inherit;
+  font-size: 16px;
+}
+
+.pickup-fields textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.pickup-fields input:focus,
+.pickup-fields textarea:focus {
+  outline: 2px solid #0891b2;
+  outline-offset: 1px;
+}
+
+.pickup-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.pickup-fields small {
+  color: #52677b;
+  line-height: 1.5;
+}
+
+.pickup-details .vehicle-card {
+  text-align: left;
+  line-height: 1.5;
+}
+
+.pickup-details .vehicle-card svg {
+  flex-shrink: 0;
+  color: #0891b2;
+}
+
+.pickup-details > p {
+  font-size: 13px;
+  color: #52677b;
+}
