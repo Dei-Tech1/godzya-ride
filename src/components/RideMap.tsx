@@ -205,6 +205,10 @@ export default function RideMap({
         <LocationControl
           onLocationFound={onLocationFound}
         />
+        <PickupPin
+  onConfirm={onLocationFound}
+  disabled={disabled}
+/>
       </MapContainer>
     </div>
   );
