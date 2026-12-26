@@ -103,7 +103,7 @@ function App() {
       : validOffer
         ? Math.round(offerAmount * 100) / 100
         : 0;
-  async function handleLocation(
+    async function handleLocation(
     location: Coordinates
   ) {
     if (busy || requested) return;
@@ -111,16 +111,22 @@ function App() {
     setBusy(true);
     setMessage("");
     setRoute(null);
+
+    const selectedPlace = location as Place;
+
     setPickup({
       ...location,
-      address: "Current GPS location"
+      address: selectedPlace.address ||
+        "Selected pickup location"
     });
 
     try {
-      const place = await getPickupAddress(
-        location.lat,
-        location.lng
-      );
+      const place = selectedPlace.address
+        ? selectedPlace
+        : await getPickupAddress(
+            location.lat,
+            location.lng
+          );
 
       setPickup(place);
 
@@ -129,6 +135,7 @@ function App() {
           place,
           destination
         );
+
         setRoute(journey);
       }
     } catch {
