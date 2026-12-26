@@ -10,7 +10,7 @@ import {
 import { LocateFixed } from "lucide-react";
 import type { Coordinates } from "../services/location";
 import "leaflet/dist/leaflet.css";
-
+import PickupPin from "./PickupPin";
 type Position = [number, number];
 
 type RideMapProps = {
