@@ -656,3 +656,20 @@ h1 {
   opacity: 0.5;
   cursor: not-allowed;
 }
+/* GODZYA 3D Vehicle Assets */
+
+.vehicle-card .vehicle-icon {
+  width: 100px;
+  height: 66px;
+  flex-shrink: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.vehicle-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 4px 3px rgba(16, 35, 55, 0.15));
+}
