@@ -353,7 +353,11 @@ function App() {
                     onClick={() => setSelected(index)}
                   >
                     <div className="vehicle-icon">
-                      <Car size={36} />
+                      <img
+  src={`/vehicles/${["go", "comfort", "premium", "xl"][index]}.png`}
+  alt={vehicle.name}
+  className="vehicle-image"
+/>
                     </div>
 
                     <div className="vehicle-info">
