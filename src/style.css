@@ -874,3 +874,75 @@ h1 {
   font-size: 13px;
   color: #52677b;
 }
+/* Manual pickup pin controls */
+
+.pickup-pin-control {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 1000;
+  max-width: calc(100% - 90px);
+}
+
+.pickup-pin-control button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 14px;
+  border: none;
+  border-radius: 10px;
+  background: #34495e;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 10px #00000020;
+}
+
+.pickup-pin-panel {
+  padding: 14px;
+  background: #d5dfe7;
+  border: 1px solid #b9c8d4;
+  border-radius: 14px;
+  color: #34495e;
+  box-shadow: 0 4px 16px #00000025;
+}
+
+.pickup-pin-panel strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.pickup-pin-panel small {
+  display: block;
+  color: #52677b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.pickup-pin-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pickup-pin-actions button {
+  flex: 1;
+}
+
+.pickup-pin-actions button:first-child {
+  background: #e8eef2;
+  color: #34495e;
+}
+
+.pickup-pin-actions button:last-child {
+  background: #0891b2;
+  color: #ffffff;
+}
+
+.pickup-pin-control button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
