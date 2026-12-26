@@ -255,7 +255,8 @@ function App() {
             pickup={pickup}
             destination={destination}
             route={route?.geometry}
-            onLocationFound={handleLocation}
+            onLocationFound={busy || requested ? undefined : handleLocation}
+disabled={busy || requested}
           />
 
           <section className="booking-sheet">
