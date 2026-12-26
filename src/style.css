@@ -673,3 +673,109 @@ h1 {
   display: block;
   filter: drop-shadow(0 4px 3px rgba(16, 35, 55, 0.15));
 }
+/* GODZYA Signature Theme V2.0 */
+
+:root {
+  --navy: #34495e;
+  --cyan: #0891b2;
+  --white: #d5dfe7;
+  --muted: #52677b;
+  --border: #b9c8d4;
+  color: #263d50;
+  background: #c4d1dc;
+}
+
+.ride-app,
+.booking-sheet,
+.account-panel,
+.side-menu {
+  background: #d5dfe7;
+}
+
+.topbar {
+  background: #34495e;
+  border-bottom: 1px solid #52677b;
+}
+
+.brand {
+  color: #f1f5f9;
+}
+
+.brand strong {
+  color: #67e8f9;
+}
+
+.icon-button {
+  background: #455d73;
+  color: #f1f5f9;
+}
+
+.destination-search,
+.destination-search input,
+.booking-form input,
+.offer-amount,
+.offer-amount input {
+  background: #e8eef2;
+  color: #263d50;
+}
+
+.destination-search input::placeholder {
+  color: #52677b;
+}
+
+.pickup-info,
+.fare-summary,
+.offer-panel,
+.confirmation {
+  background: #c4d1dc;
+  color: #263d50;
+}
+
+.vehicle-card,
+.fare-option {
+  background: #e8eef2;
+  border-color: #b9c8d4;
+  color: #263d50;
+}
+
+.vehicle-card.selected,
+.fare-option.active {
+  background: #c1e0e8;
+  border-color: #0891b2;
+}
+
+.vehicle-info small,
+.fare-option small {
+  color: #52677b;
+}
+
+.primary {
+  background: #34495e;
+  color: #f1f5f9;
+}
+
+.secondary {
+  background: #e8eef2;
+  color: #34495e;
+}
+
+.bottom-nav {
+  background: #34495e;
+  border-top: 1px solid #52677b;
+}
+
+.bottom-nav button {
+  color: #d5dfe7;
+}
+
+.bottom-nav button.active {
+  color: #67e8f9;
+}
+
+.sheet-handle {
+  background: #94a3b8;
+}
+
+.ride-map .leaflet-tile-pane {
+  filter: saturate(0.75) brightness(0.95);
+}
