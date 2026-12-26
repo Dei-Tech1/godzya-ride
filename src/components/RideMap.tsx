@@ -17,7 +17,7 @@ type RideMapProps = {
   pickup?: Coordinates | null;
   destination?: Coordinates | null;
   route?: Position[];
-  onLocationFound?: (location: Coordinates) => void;
+  onLocationFound?: (location: Coordinates) => void;disabled?: boolean;
 };
 
 const CAPE_TOWN: Position = [-33.9249, 18.4241];
