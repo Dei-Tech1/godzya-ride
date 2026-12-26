@@ -446,6 +446,11 @@ function App() {
                     : "Demo ride confirmed"}
                 </h2>
                 <p>{pickup?.address}</p>
+                {Object.values(pickupNotes).filter(Boolean).map(
+  (detail, index) => (
+    <p key={index}>{detail}</p>
+  )
+)}
                 <p>{destination?.address}</p>
                 <p>{vehicles[selected].name}</p>
                 <p>
