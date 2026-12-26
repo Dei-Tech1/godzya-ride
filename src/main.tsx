@@ -264,7 +264,11 @@ function App() {
                     </p>
                   </div>
                 </div>
-
+<PickupDetails
+  onSelect={place => void handleLocation(place)}
+  onDetailsChange={setPickupNotes}
+  disabled={busy || requested}
+/>
                 <form
                   className="destination-search"
                   onSubmit={e => {
