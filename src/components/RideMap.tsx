@@ -125,7 +125,8 @@ export default function RideMap({
   pickup,
   destination,
   route = [],
-  onLocationFound
+  onLocationFound,
+disabled = false
 }: RideMapProps) {
   return (
     <div className="ride-map">
