@@ -9,6 +9,7 @@ import {
 import RideMap from "./components/RideMap";
 import FareOptions from "./components/FareOptions";
 import type { FareMode } from "./components/FareOptions";
+
 import {
   getPickupAddress,
   searchDestination,
