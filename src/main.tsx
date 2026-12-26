@@ -68,7 +68,13 @@ function App() {
   const [busy, setBusy] = useState(false);
   const [requested, setRequested] = useState(false);
   const [message, setMessage] = useState("");
-
+  const [pickupNotes, setPickupNotes] =
+  useState<PickupNotes>({
+    complex: "",
+    block: "",
+    unit: "",
+    instructions: ""
+  });
   const fare = route
     ? calculateFare(
         route.distanceKm,
