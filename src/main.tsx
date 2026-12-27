@@ -244,8 +244,12 @@ function App() {
         </button>
 
         <div className="brand">
-          GODZYA <strong>RIDE</strong>
-        </div>
+  <img
+    src="/godzya-ride.png"
+    alt="GODZYA RIDE"
+    className="brand-logo"
+  />
+</div>
 
         <button
           className="icon-button"
