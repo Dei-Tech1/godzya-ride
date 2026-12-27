@@ -611,7 +611,16 @@ function RideApplication() {
     return <App />;
   }
 
-  if (screen === "driver" || screen === "signin") {
+  if (screen === "signin") {
+    return (
+      <AuthScreen
+        onBack={() => setScreen("welcome")}
+        onAuthenticated={() => setScreen("welcome")}
+      />
+    );
+  }
+
+  if (screen === "driver") {
     return (
       <main className="welcome-screen">
         <div className="welcome-brand">
@@ -622,21 +631,22 @@ function RideApplication() {
         </div>
 
         <div className="welcome-heading">
-          <h1>
-            {screen === "driver"
-              ? "Become a driver"
-              : "Welcome back"}
-          </h1>
-
+          <h1>Become a driver</h1>
           <p>
-            {screen === "driver"
-              ? "Driver registration is coming soon."
-              : "Secure sign-in is coming soon."}
+            Create your GODZYA account to begin
+            your driver registration.
           </p>
         </div>
 
         <button
           className="welcome-option passenger-option"
+          onClick={() => setScreen("signin")}
+        >
+          Sign in or create account
+        </button>
+
+        <button
+          className="auth-link"
           onClick={() => setScreen("welcome")}
         >
           Back to welcome
