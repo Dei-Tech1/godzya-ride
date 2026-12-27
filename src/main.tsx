@@ -5,7 +5,7 @@ import {
   Wallet, User, Car, ChevronRight,
   X, ShieldCheck, Navigation, LocateFixed
 } from "lucide-react";
-
+import Welcome from "./components/Welcome";
 import RideMap from "./components/RideMap";
 import FareOptions from "./components/FareOptions";
 import type { FareMode } from "./components/FareOptions";
