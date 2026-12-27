@@ -602,6 +602,57 @@ disabled={busy || requested}
   );
 }
 
+function RideApplication() {
+  const [screen, setScreen] = useState<
+    "welcome" | "passenger" | "driver" | "signin"
+  >("welcome");
+
+  if (screen === "passenger") {
+    return <App />;
+  }
+
+  if (screen === "driver" || screen === "signin") {
+    return (
+      <main className="welcome-screen">
+        <div className="welcome-brand">
+          <img
+            src="/godzya-ride.png"
+            alt="GODZYA RIDE"
+          />
+        </div>
+
+        <div className="welcome-heading">
+          <h1>
+            {screen === "driver"
+              ? "Become a driver"
+              : "Welcome back"}
+          </h1>
+
+          <p>
+            {screen === "driver"
+              ? "Driver registration is coming soon."
+              : "Secure sign-in is coming soon."}
+          </p>
+        </div>
+
+        <button
+          className="welcome-option passenger-option"
+          onClick={() => setScreen("welcome")}
+        >
+          Back to welcome
+        </button>
+      </main>
+    );
+  }
+
+  return (
+    <Welcome
+      onContinue={setScreen}
+      onSignIn={() => setScreen("signin")}
+    />
+  );
+}
+
 createRoot(
   document.getElementById("root")!
-).render(<App />);
+).render(<RideApplication />);
