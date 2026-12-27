@@ -982,3 +982,151 @@ h1 {
     height: 70px;
   }
 }
+/* GODZYA RIDE Welcome Screen */
+
+.welcome-screen {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  background: linear-gradient(
+    160deg,
+    #0b1728,
+    #15283d,
+    #243b50
+  );
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+.welcome-brand img {
+  display: block;
+  width: 210px;
+  height: 210px;
+  object-fit: contain;
+  border-radius: 24px;
+}
+
+.welcome-heading {
+  text-align: center;
+  margin: 20px 0 32px;
+}
+
+.welcome-heading h1 {
+  margin: 0;
+  font-size: clamp(30px, 7vw, 42px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  color: #ffffff;
+}
+
+.welcome-heading p {
+  color: #b9c8d4;
+  font-size: 15px;
+  margin-top: 12px;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.welcome-option {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 20px 16px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.welcome-option span {
+  flex: 1;
+}
+
+.welcome-option strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.welcome-option small {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #d5dfe7;
+}
+
+.passenger-option {
+  background: #087e99;
+}
+
+.driver-option {
+  background: #1e3045;
+  border-color: #52677b;
+}
+
+.driver-option > svg:first-child {
+  color: #67e8f9;
+}
+
+.welcome-option:active {
+  transform: scale(0.98);
+}
+
+.welcome-signin {
+  padding: 18px 8px;
+  background: transparent;
+  border: none;
+  color: #67e8f9;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.welcome-footer {
+  margin-top: 28px;
+  text-align: center;
+  color: #b9c8d4;
+}
+
+.welcome-footer svg {
+  color: #67e8f9;
+}
+
+.welcome-footer p {
+  font-size: 13px;
+  margin: 8px 0 18px;
+}
+
+.welcome-footer small {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+@media (max-height: 750px) {
+  .welcome-brand img {
+    width: 155px;
+    height: 155px;
+  }
+
+  .welcome-heading {
+    margin: 12px 0 24px;
+  }
+
+  .welcome-footer {
+    margin-top: 18px;
+  }
+}
