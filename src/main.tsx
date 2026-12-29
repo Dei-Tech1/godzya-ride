@@ -54,7 +54,8 @@ const vehicles = [
   }
 ];
 
-function App() {
+
+function App({ onBack }: { onBack: () => void }) {
   const [query, setQuery] = useState("");
   const [pickup, setPickup] =
     useState<Place | null>(null);
