@@ -526,13 +526,23 @@ disabled={busy || requested}
               <p>Payment integration coming later.</p>
             </>
           )}
-
+       
           {tab === "Account" && (
-            <p>
-              Secure account registration
-              will be available soon.
-            </p>
+            <>
+              <h2>My GODZYA account</h2>
+              <p>
+                Your passenger profile is coming soon.
+              </p>
+
+              <button
+                className="primary"
+                onClick={onBack}
+              >
+                Manage session / Switch mode
+              </button>
+            </>
           )}
+
 
           <button
             className="primary"
