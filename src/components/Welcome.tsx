@@ -2,7 +2,8 @@ import {
   MapPin,
   Car,
   ChevronRight,
-  ShieldCheck
+  ShieldCheck,
+  LogOut
 } from "lucide-react";
 
 export type RideMode = "passenger" | "driver";
@@ -10,11 +11,17 @@ export type RideMode = "passenger" | "driver";
 type Props = {
   onContinue: (mode: RideMode) => void;
   onSignIn: () => void;
+  userEmail?: string;
+  onSignOut?: () => void;
+  error?: string;
 };
 
 export default function Welcome({
   onContinue,
-  onSignIn
+  onSignIn,
+  userEmail,
+  onSignOut,
+  error
 }: Props) {
   return (
     <main className="welcome-screen">
@@ -29,6 +36,12 @@ export default function Welcome({
       <div className="welcome-heading">
         <h1>Your journey.<br />Your choice.</h1>
         <p>One platform. More possibilities.</p>
+
+        {userEmail && (
+          <p>
+            Signed in as {userEmail}
+          </p>
+        )}
       </div>
 
       <div className="welcome-actions">
@@ -57,12 +70,28 @@ export default function Welcome({
           <ChevronRight size={22} />
         </button>
 
-        <button
-          className="welcome-signin"
-          onClick={onSignIn}
-        >
-          Already have an account? Sign in
-        </button>
+        {userEmail ? (
+          <button
+            className="welcome-signin"
+            onClick={onSignOut}
+            disabled={!onSignOut}
+          >
+            <LogOut size={18} /> Sign out
+          </button>
+        ) : (
+          <button
+            className="welcome-signin"
+            onClick={onSignIn}
+          >
+            Already have an account? Sign in
+          </button>
+        )}
+
+        {error && (
+          <p className="auth-message" role="alert">
+            {error}
+          </p>
+        )}
 
       </div>
 
