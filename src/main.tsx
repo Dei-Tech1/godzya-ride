@@ -603,25 +603,85 @@ disabled={busy || requested}
   );
 }
 
+
 function RideApplication() {
+  const { user, loading, error, signOut } = useAuth();
+
   const [screen, setScreen] = useState<
     "welcome" | "passenger" | "driver" | "signin"
   >("welcome");
 
-  if (screen === "passenger") {
-    return <App />;
+  const [nextMode, setNextMode] = useState<
+    "welcome" | "passenger" | "driver"
+  >("welcome");
+
+  const [signingOut, setSigningOut] = useState(false);
+
+  function continueAs(mode: "passenger" | "driver") {
+    if (user) {
+      setScreen(mode);
+    } else {
+      setNextMode(mode);
+      setScreen("signin");
+    }
   }
 
-  if (screen === "signin") {
+  async function handleSignOut() {
+    if (signingOut) return;
+
+    setSigningOut(true);
+
+    try {
+      if (await signOut()) {
+        setNextMode("welcome");
+        setScreen("welcome");
+      }
+    } finally {
+      setSigningOut(false);
+    }
+  }
+
+  if (loading) {
+    return (
+      <main className="welcome-screen">
+        <div className="welcome-brand">
+          <img
+            src="/godzya-ride.png"
+            alt="GODZYA RIDE"
+          />
+        </div>
+        <p role="status">Loading your account...</p>
+      </main>
+    );
+  }
+
+  if (
+    !user &&
+    (screen === "signin" ||
+     screen === "passenger" ||
+     screen === "driver")
+  ) {
     return (
       <AuthScreen
-        onBack={() => setScreen("welcome")}
-        onAuthenticated={() => setScreen("welcome")}
+        onBack={() => {
+          setNextMode("welcome");
+          setScreen("welcome");
+        }}
+        onAuthenticated={() => setScreen(nextMode)}
       />
     );
   }
 
-  if (screen === "driver") {
+  if (user && screen === "passenger") {
+    return (
+      <App
+        key={user.id}
+        onBack={() => setScreen("welcome")}
+      />
+    );
+  }
+
+  if (user && screen === "driver") {
     return (
       <main className="welcome-screen">
         <div className="welcome-brand">
@@ -633,18 +693,16 @@ function RideApplication() {
 
         <div className="welcome-heading">
           <h1>Become a driver</h1>
+          <p>Signed in as {user.email}</p>
           <p>
-            Create your GODZYA account to begin
-            your driver registration.
+            Driver registration and verification
+            will be available soon.
+          </p>
+          <p>
+            Driver approval is required before
+            accepting any rides.
           </p>
         </div>
-
-        <button
-          className="welcome-option passenger-option"
-          onClick={() => setScreen("signin")}
-        >
-          Sign in or create account
-        </button>
 
         <button
           className="auth-link"
@@ -658,8 +716,16 @@ function RideApplication() {
 
   return (
     <Welcome
-      onContinue={setScreen}
-      onSignIn={() => setScreen("signin")}
+      onContinue={continueAs}
+      onSignIn={() => {
+        setNextMode("welcome");
+        setScreen("signin");
+      }}
+      userEmail={user ? user.email || "GODZYA member" : undefined}
+      onSignOut={
+        signingOut ? undefined : () => void handleSignOut()
+      }
+      error={error}
     />
   );
 }
