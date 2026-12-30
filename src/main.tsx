@@ -667,6 +667,81 @@ function RideApplication() {
     );
   }
 
+  if (recoveryUserId && user?.id === recoveryUserId) {
+    return (
+      <ResetPassword
+        recoveryUserId={recoveryUserId}
+        onCompleted={() => {
+          window.history.replaceState(
+            null,
+            "",
+            window.location.pathname
+          );
+
+          setNextMode("welcome");
+          setScreen("signin");
+        }}
+      />
+    );
+  }
+
+  if (recoveryRequested || recoveryUserId) {
+    return (
+      <main className="welcome-screen">
+        <div className="welcome-brand">
+          <img
+            src="/godzya-ride.png"
+            alt="GODZYA RIDE"
+          />
+        </div>
+
+        <div className="welcome-heading">
+          <h1>Password recovery</h1>
+
+          <p>
+            Waiting for a valid recovery session.
+            If this screen remains visible,
+            your link may be invalid or expired.
+          </p>
+
+          <p>
+            Please request a new recovery link.
+          </p>
+        </div>
+
+        {error && (
+          <p role="alert">{error}</p>
+        )}
+
+        <button
+          className="welcome-option passenger-option"
+          disabled={signingOut}
+          onClick={async () => {
+            setSigningOut(true);
+
+            try {
+              if (!user || await signOut()) {
+                window.history.replaceState(
+                  null,
+                  "",
+                  window.location.pathname
+                );
+
+                window.location.reload();
+              }
+            } finally {
+              setSigningOut(false);
+            }
+          }}
+        >
+          {signingOut
+            ? "Please wait..."
+            : "Return to welcome"}
+        </button>
+      </main>
+    );
+  }
+
   if (
     !user &&
     (screen === "signin" ||
