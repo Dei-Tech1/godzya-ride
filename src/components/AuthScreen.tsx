@@ -174,6 +174,22 @@ export default function AuthScreen({
           </p>
         )}
 
+        {!register && (
+          <button
+            className="auth-link"
+            type="button"
+            disabled={busy}
+            onClick={() => {
+              setPassword("");
+              setConfirm("");
+              setMessage("");
+              setForgotPassword(true);
+            }}
+          >
+            Forgot password?
+          </button>
+        )}
+        
         <button
           className="auth-link"
           type="button"
