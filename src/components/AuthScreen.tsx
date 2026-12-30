@@ -82,6 +82,14 @@ export default function AuthScreen({
     }
   }
 
+  if (forgotPassword) {
+    return (
+      <ForgotPassword
+        onBack={() => setForgotPassword(false)}
+      />
+    );
+  }
+
   return (
     <main className="welcome-screen">
       <div className="welcome-brand">
