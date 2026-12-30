@@ -17,7 +17,8 @@ export default function AuthScreen({
   const [confirm, setConfirm] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
-
+  const [forgotPassword, setForgotPassword] =
+    useState(false);
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setMessage("");
