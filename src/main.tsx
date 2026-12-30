@@ -615,9 +615,20 @@ disabled={busy || requested}
   );
 }
 
-
 function RideApplication() {
-  const { user, loading, error, signOut } = useAuth();
+  
+  const {
+    user,
+    loading,
+    error,
+    signOut,
+    recoveryUserId
+  } = useAuth();
+
+  const recoveryRequested =
+    new URLSearchParams(
+      window.location.search
+    ).get("recovery") === "1";
 
   const [screen, setScreen] = useState<
     "welcome" | "passenger" | "driver" | "signin"
