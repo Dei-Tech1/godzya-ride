@@ -8,6 +8,7 @@ import {
 import Welcome from "./components/Welcome";
 import RideMap from "./components/RideMap";
 import AuthScreen from "./components/AuthScreen";
+import ResetPassword from "./components/ResetPassword";
 import { useAuth } from "./services/useAuth";
 import FareOptions from "./components/FareOptions";
 import type { FareMode } from "./components/FareOptions";
