@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { supabase } from "../services/supabase";
-
+import ForgotPassword from "./ForgotPassword";
 type Props = {
   onBack: () => void;
   onAuthenticated: () => void;
